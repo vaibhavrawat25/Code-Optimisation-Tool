@@ -1,124 +1,178 @@
 # Code Optimizer - Multi-Language Code Optimization Tool
 
-A comprehensive code optimization tool that supports **C, C++, Java, and Python**. This tool analyzes and optimizes code using industry-standard optimization techniques while maintaining program logic and behavior.
+A web-based code optimization tool for **C, C++, and Java**. It analyzes source code, applies common optimization techniques, and shows the optimized output with line-wise reports and execution-time estimates.
 
-## 📋 Features
+## Features
 
 ### Optimization Techniques
 
 1. **Constant Folding**
-   - Evaluates constant arithmetic expressions at compile time
-   - Example: `a = 2 + 3` → `a = 5`
-   - Supported expressions: addition, subtraction, multiplication, division, modulo
+   - Evaluates constant arithmetic expressions at optimization time.
+   - Example: `a = 2 + 3` becomes `a = 5`.
+   - Supports addition, subtraction, multiplication, division, and modulo.
 
 2. **Dead Code Elimination**
-   - Removes unreachable code after return statements, break statements, etc.
-   - Example: Code after `return` statement is removed
-   - Helps reduce binary size and improves readability
+   - Removes unreachable code after statements such as `return` and `break`.
+   - Helps reduce unnecessary code and improves readability.
 
 3. **Unused Variable Removal**
-   - Identifies and comments out variables assigned but never used
-   - Helps clean up unnecessary variable declarations
-   - Preserves code functionality by commenting instead of deleting
+   - Finds variables that are assigned but never used.
+   - Comments out unused declarations instead of deleting them, so the original intent remains visible.
 
 4. **Redundant Assignment Removal**
-   - Detects variables that are assigned multiple times without being used between assignments
-   - Example: Removes first assignment if variable is immediately reassigned
-   - Reduces memory operations and improves performance
+   - Detects variables that are assigned multiple times without being used between assignments.
+   - Removes unnecessary earlier assignments when a later assignment replaces them.
 
 ### Supported Languages
 
--  **Java** (.java)
--  **C++** (.cpp, .cc, .cxx)
--  **C** (.c)
+- **Java** (`.java`)
+- **C++** (`.cpp`, `.cc`, `.cxx`)
+- **C** (`.c`)
 
 ### Additional Features
-- **Auto Language Detection**: Automatically detects the programming language with confidence scoring
-- **Side-by-Side Comparison**: View original and optimized code simultaneously
-- **Detailed Reports**: Comprehensive optimization statistics and categorization
-- **REST API**: Backend API for programmatic access
-- **Interactive UI**: Modern, responsive web interface
 
-## 📁 Project Structure
+- Auto language detection with confidence scoring
+- Side-by-side comparison of original and optimized code
+- Detailed optimization reports
+- Line reduction and estimated execution-time statistics
+- Expression parse-tree display
+- REST API for programmatic access
+- Interactive web interface
 
-```
+## Tech Stack
+
+- **Backend:** Python, Flask, Flask-CORS
+- **Frontend:** HTML, CSS, JavaScript
+- **API Format:** JSON
+
+## Project Structure
+
+```text
 code_optimizer/
 ├── backend/
 │   ├── optimizer/
 │   │   ├── __init__.py
-│   │   ├── analyzer.py          # Code parsing and analysis
-│   │   ├── optimizations.py     # Optimization implementations
-│   │   └── language_detector.py # Language detection
-│   ├── app.py                   # Flask API server
-│   └── requirements.txt          # Python dependencies
+│   │   ├── analyzer.py
+│   │   ├── ast_utils.py
+│   │   ├── language_detector.py
+│   │   ├── optimizations.py
+│   │   └── simulator.py
+│   ├── app.py
+│   └── requirements.txt
 ├── frontend/
-│   ├── index.html               # UI markup
-│   ├── style.css                # Styling
-│   └── script.js                # Client-side logic
-└── README.md                    # This file
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
+├── test_backend.py
+└── README.md
 ```
 
-## 🚀 Start Project (Single-File Guide)
-
-This section contains all required steps to run the project end-to-end.
+## Getting Started
 
 ### Prerequisites
-- Python 3.8+
+
+- Python 3.8 or later
 - pip
-- Modern browser (Chrome/Edge/Firefox)
+- A modern browser such as Chrome, Edge, or Firefox
 
-### Step 1: Open project root
-```powershell
-cd "C:\Users\hp\Desktop\check one\compiler-tool\code_optimizer"
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/vaibhavrawat25/Code-Optimisation-Tool.git
+cd Code-Optimisation-Tool/code_optimizer
 ```
 
-### Step 2: Install backend dependencies
-```powershell
+### 2. Install Backend Dependencies
+
+```bash
 cd backend
-py -m pip install -r requirements.txt
-```
-
-If `py` is unavailable:
-```powershell
 python -m pip install -r requirements.txt
 ```
 
-### Step 3: Start backend API (Terminal 1)
+On Windows, if `python` is unavailable, use:
+
 ```powershell
-cd "C:\Users\hp\Desktop\check one\compiler-tool\code_optimizer\backend"
+py -m pip install -r requirements.txt
+```
+
+### 3. Start the Backend API
+
+From the `code_optimizer/backend` directory, run:
+
+```bash
+python app.py
+```
+
+On Windows, you can also use:
+
+```powershell
 py app.py
 ```
 
-Expected URL:
+The backend runs at:
+
 ```text
 http://localhost:5001
 ```
 
-Quick health test:
-```powershell
+Health check:
+
+```bash
 curl http://localhost:5001/health
 ```
 
-### Step 4: Start frontend (Terminal 2)
+### 4. Start the Frontend
+
+Open a second terminal and run:
+
+```bash
+cd Code-Optimisation-Tool/code_optimizer/frontend
+python -m http.server 8000
+```
+
+On Windows, if needed:
+
 ```powershell
-cd "C:\Users\hp\Desktop\check one\compiler-tool\code_optimizer\frontend"
 py -m http.server 8000
 ```
 
-Open:
+Open the app in your browser:
+
 ```text
 http://localhost:8000
 ```
 
-Then press `Ctrl+F5` once to hard-refresh latest JS/CSS.
+If the page still shows old JavaScript or CSS after an update, hard-refresh the browser with `Ctrl+F5`.
 
-### Step 5: Use the app
-1. Select language (Java/C++/C).
-2. Paste code in Original Code.
-3. Click Optimize Code.
-4. Check:
-   - Optimized Code
-   - Optimized Code Output
-   - Line reduction stats
-   - Optimizations Applied (line-wise before/after)
-   - Detected expression parse trees
+## How to Use
+
+1. Select a language: Java, C++, or C.
+2. Paste source code into the original code editor.
+3. Click **Optimize Code**.
+4. Review the optimized code, output, statistics, line-wise optimization report, and parse-tree details.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/health` | Checks whether the backend is running. |
+| `POST` | `/optimize` | Optimizes submitted source code. |
+| `GET` | `/supported-languages` | Returns the supported language list. |
+| `GET` | `/sample-code` | Returns sample code for the selected language. |
+
+## Example API Request
+
+```bash
+curl -X POST http://localhost:5001/optimize \
+  -H "Content-Type: application/json" \
+  -d '{
+    "code": "int main() { int a = 2 + 3; return a; }",
+    "language": "c"
+  }'
+```
+
+## Notes
+
+- Run the backend before using the frontend.
+- The frontend expects the backend to be available at `http://localhost:5001`.
+- Python code optimization is not currently supported by the backend.

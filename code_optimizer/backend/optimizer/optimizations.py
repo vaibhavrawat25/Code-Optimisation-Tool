@@ -832,6 +832,10 @@ class CodeOptimizer:
             dead_line_nums = {line_num for line_num, _ in dead_code_lines}
         except:
             dead_line_nums = set()
+
+        constant_false_blocks = self._find_constant_false_blocks(code)
+        for start_line, end_line in constant_false_blocks:
+            dead_line_nums.update(range(start_line, end_line + 1))
         
         lines = code.split('\n')
         optimized_lines = []
@@ -850,6 +854,52 @@ class CodeOptimizer:
                     pass
         
         return '\n'.join(optimized_lines)
+
+    def _find_constant_false_blocks(self, code: str) -> List[Tuple[int, int]]:
+        """Find C/C++/Java blocks guarded by if (false)."""
+        if self.language not in {'c', 'cpp', 'c++', 'java'}:
+            return []
+
+        lines = code.split('\n')
+        blocks = []
+        i = 0
+
+        while i < len(lines):
+            stripped = lines[i].strip()
+            if not re.match(r'^if\s*\(\s*false\s*\)', stripped):
+                i += 1
+                continue
+
+            scan_index = i
+            brace_depth = 0
+            saw_open_brace = False
+
+            while scan_index < len(lines):
+                current = lines[scan_index]
+                brace_depth += current.count('{')
+                if '{' in current:
+                    saw_open_brace = True
+                brace_depth -= current.count('}')
+
+                if saw_open_brace and brace_depth <= 0:
+                    next_index = scan_index + 1
+                    while next_index < len(lines) and not lines[next_index].strip():
+                        next_index += 1
+
+                    # Leave if/else structures alone for now; removing only the
+                    # false branch would create invalid source.
+                    if next_index < len(lines) and lines[next_index].strip().startswith('else'):
+                        break
+
+                    blocks.append((i + 1, scan_index + 1))
+                    i = scan_index
+                    break
+
+                scan_index += 1
+
+            i += 1
+
+        return blocks
     
     def remove_redundant_assignments(self, code: str) -> str:
         """Remove overwritten assignments that are never read before reassignment."""
